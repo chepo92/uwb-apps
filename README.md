@@ -48,6 +48,12 @@ Prerequisites: You should follow the generic tutorials at http://mynewt.apache.o
     cd uwb-apps
 ```
 
+3.pre, if you don't have git ssh credentials configured you may use this 
+```
+ git config --global url."https://github.com/".insteadOf "git@github.com:"
+
+```
+
 3. Running the ```newt upgrade``` command downloads the apache-mynewt-core, decawave-uwb-core, decawave-uwb-dwXXXX driver(s) repo, and mynewt-timescale-lib packages, these are dependent repos of the decawave-uwb-apps project and are automatically checked-out by the newt tools.
 
 ```no-highlight
