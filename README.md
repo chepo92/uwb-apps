@@ -28,8 +28,7 @@ This distribution contains the example applications for the DW1000 UWB transceiv
 
 ## Getting hardware
 
-* DWM1001   from https://www.decawave.com/products/dwm1001-module
-* lps2mini  from https://lohmega.com
+* DWM1001  from decawave eg. dwm1001-module
 
 ## Getting started
 
