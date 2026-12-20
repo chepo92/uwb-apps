@@ -35,6 +35,13 @@ This distribution contains the example applications for the DW1000 UWB transceiv
 
 The remainder of this README.md shows how to bring up the elementary twr_node/twr_tag examples.
 
+Requirements: 
+
+- Apache Newt: 1.15.0 (ae817d0)
+- GNU Arm Embedded Toolchain: 10-2020-q4-major (GCC 10.2.1)
+
+This is for a build done in 2026 
+
 1. Download and install Apache Newt.
 
 You will need to download the Apache Newt tool, as documented in the [Getting Started Guide](http://mynewt.apache.org/latest/get_started/index.html).
@@ -83,7 +90,23 @@ git apply ../decawave-uwb-core/patches/apache-mynewt-core/mynewt_1_7_0_*
 cd -
 ```
 
-4. To erase the default flash image that shipped with the DWM1001.
+
+4. Install toolchain
+
+you need to download and install from internet old version of gcc : 
+gcc-arm-none-eabi-10-2020-q4-major
+
+then add to path: 
+```
+export PATH="/c/Program Files (x86)/GNU Arm Embedded Toolchain/10 2020-q4-major/bin:$PATH"
+```
+
+old way: 
+```
+pacman -S mingw-w64-ucrt-x86_64-arm-none-eabi-gcc
+```
+
+5. To erase the default flash image that shipped with the DWM1001.
 
 ```no-highlight
 $ JLinkExe -device nRF52 -speed 4000 -if SWD
@@ -99,7 +122,7 @@ or if you have nrfjprog ([Nordic Cmd Tools](https://www.nordicsemi.com/Software-
 ```
 
 
-5. Build the new bootloader applicaiton for the DWM1001 target.
+6. Create the DWM1001 target and build the new bootloader application for it.
 
 (executed from the mynewt-dw1000-app directory).
 
@@ -114,7 +137,7 @@ newt load dwm1001_boot
 
 ```
 
-6. On the first DWM1001-DEV board build the Two-Way-Ranging (twr_tag_tdma) application for the DWM1001 module. The run command compiles the project and loads the image on the target platform.
+7. On the first DWM1001-DEV board build the Two-Way-Ranging (twr_tag_tdma) application for the DWM1001 module. The run command compiles the project and loads the image on the target platform.
 
 (executed from the decawave-uwb-apps directory).
 
@@ -128,7 +151,7 @@ newt run twr_tag_tdma 0
 
 ```
 
-7. On a second DWM1001-DEV board build the node side of the Two-Way-Ranging (twr_node_tdma) application as follows.
+8. On a second DWM1001-DEV board build the node side of the Two-Way-Ranging (twr_node_tdma) application as follows.
 
 (executed from the decawave-uwb-apps directory).
 
@@ -144,7 +167,7 @@ newt run twr_node_tdma 0
 ```
 
 
-8. Both examples are configured to use the Segger RTT console interface. This is covered within the mynewt tutorials/Tooling/SeggerRTT (http://mynewt.apache.org/latest/tutorials/tooling/segger_rtt.html). To launch the console simply telnet localhost 19021. Note at time of writing the newt tools does not support multiple connect dwm1001-dev devices. So it is recomended that you connect twr_tag_tdma and twr_node_tdma examples to different computers or at least the twr_tag_tdma to an external battery. If all goes well you should see the twr_node_tdma example stream range information on the console. 
+Note: Both examples are configured to use the Segger RTT console interface. This is covered within the mynewt tutorials/Tooling/SeggerRTT (http://mynewt.apache.org/latest/tutorials/tooling/segger_rtt.html). To launch the console simply telnet localhost 19021. Note at time of writing the newt tools does not support multiple connect dwm1001-dev devices. So it is recomended that you connect twr_tag_tdma and twr_node_tdma examples to different computers or at least the twr_tag_tdma to an external battery. If all goes well you should see the twr_node_tdma example stream range information on the console. 
 
 (executed from the decawave-uwb-apps directory).
 
