@@ -29,3 +29,11 @@ tags
 .DS_Store
 *.swp
 *.swo
+
+
+# Apache Mynewt downloaded repositories
+/repos/*/
+/repos/.configs/
+
+# Generated build files
+/bin/
