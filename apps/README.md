@@ -27,17 +27,17 @@ This repo contains a series of examples for studying UWB networks and discover t
 
 ```
 ├── desense                  // Desense testing app
-├── listener                 // Sniffer app
-├── ota_uwb_master           // OTA over UWB demonstration
-├── ota_uwb_slave            // ~
+├── listener                 // Sniffer/listener app
+├── ota_uwb_master           // OTA over UWB/BLE demonstration, master sends to slave
+├── ota_uwb_slave            // OTA over UWB/BLE demonstration, master sends to slave
 ├── rtdoa_node               // Reverse Time Differene of Arrival node example
-├── rtdoa_tag                // ~
+├── rtdoa_tag                // Reverse Time Differene of Arrival tag example
 ├── streaming                // Streaming example
 ├── tdoa_tag                 // Blink service app intended for TDOA ranging scheme
 ├── twr_aloha                // Two-Way-Ranging without TDMA, Aloha-style
-├── twr_nrng_tdma            // n ranges with n+2 messages, using with TDMA scheme
-├── twr_node_tdma            // Two-Way-Ranging example with TDMA scheme
-├── twr_tag_tdma             // ~
+├── twr_nrng_tdma            // Two-Way-Ranging n ranges with n+2 messages, using with TDMA scheme
+├── twr_node_tdma            // Two-Way-Ranging example with TDMA scheme, node
+├── twr_tag_tdma             // Two-Way-Ranging example with TDMA scheme, tag
 └── README.md                // This file
 
 ```

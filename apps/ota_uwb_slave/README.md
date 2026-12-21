@@ -82,7 +82,7 @@ newt create-image slave 2.0.0
 ```
 ### Uploading an image to device
 ```
-newtmgr image upload -c ble /path of the image created in bin file/
+newtmgr image upload -c ble /path_of_the_image_created_in_bin_file/
 
 ```
 ## check for image status
@@ -93,7 +93,9 @@ newtmgr image list -c ble
 Now, you get status of primary and secondary slots with 2 different versioned images.
 
 2. Once the required image has been uploaded in the second slot start the upload of this image to slave node
+
 ### check whether master can talk to slave
+
 ```
 img_list 0x1234 (Slave node address)
 Should get some logs like this
@@ -102,15 +104,16 @@ Version = 0.0.0
 bootable : true
 Flags : active confirmed
 7b6af13ca48f82fe22e009393779a3100458c2dc99e4e86ea38922c0aec5380a
+```
 
 With the above commands, you get the image slots of both the devices.
-```
+
 ### Uploading an image to device
 ```
 img_upload slot2 0x1234 (Slave node address)
-
 ```
-### check for image status
+
+### Check for image status
 ```
 img_list 0x1234 (Slave node address)
 Should get some logs like this
