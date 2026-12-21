@@ -125,6 +125,12 @@ or if you have nrfjprog ([Nordic Cmd Tools](https://www.nordicsemi.com/Software-
 
 (executed from the mynewt-dw1000-app directory).
 
+newt hint: 
+newt build target_name: builds for target_name 
+newt load target_name: uploads target_name
+newt run target_name: builds and uploads target_name
+
+
 ```no-highlight
 
 newt target create dwm1001_boot
